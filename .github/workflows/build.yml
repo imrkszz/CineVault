@@ -51,6 +51,8 @@ jobs:
     name: Android APK (Capacitor)
     needs: verify
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -120,6 +122,25 @@ jobs:
           name: CineVault-Android-Release-APK
           path: android/app/build/outputs/apk/release/*.apk
           retention-days: 30
+
+      - name: Preparar CineVault.apk para Release
+        if: github.event_name != 'pull_request'
+        run: |
+          mkdir -p release-assets
+          if ls android/app/build/outputs/apk/release/*.apk 1> /dev/null 2>&1; then
+            cp android/app/build/outputs/apk/release/*.apk release-assets/CineVault.apk
+          else
+            cp android/app/build/outputs/apk/debug/*.apk release-assets/CineVault.apk
+          fi
+
+      - name: Publicar APK no GitHub Releases (download direto)
+        if: github.event_name != 'pull_request'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ startsWith(github.ref, 'refs/tags/') && github.ref_name || 'latest' }}
+          name: ${{ startsWith(github.ref, 'refs/tags/') && format('CineVault {0}', github.ref_name) || 'CineVault (Última Versão)' }}
+          make_latest: true
+          files: release-assets/CineVault.apk
 
   desktop-tauri:
     name: Desktop Tauri v2 (${{ matrix.platform }})

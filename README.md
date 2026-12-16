@@ -2,6 +2,8 @@
 
 Biblioteca pessoal leve, rápida, *local-first* e multiplataforma (**Desktop Tauri v2** + **Android APK Capacitor**) para organizar **Animes**, **Filmes de Anime**, **Filmes** e **Séries** em uma única base de código com estética **Cinema Obsidian** em modo escuro.
 
+> 📱 **Download direto (Android):** [**Baixar CineVault.apk (Última Versão)**](https://github.com/imrkszz/CineVault/releases/latest/download/CineVault.apk) · [Ver todas as Releases](https://github.com/imrkszz/CineVault/releases/latest)
+
 ---
 
 ## Principais Recursos
