@@ -78,9 +78,9 @@ export function SettingsModal({
     const next = saveDevicePreferences({
       tmdbApiKey: draft.tmdbApiKey.trim(),
       geminiApiKey: draft.geminiApiKey.trim(),
-      geminiModel: draft.geminiModel.trim() || 'gemini-2.5-flash-lite',
+      geminiModel: draft.geminiModel.trim() || 'gemini-flash-lite-latest',
       groqApiKey: draft.groqApiKey.trim(),
-      groqModel: draft.groqModel.trim() || 'llama-3.1-8b-instant',
+      groqModel: draft.groqModel.trim() || 'openai/gpt-oss-20b',
       supabaseUrl: draft.supabaseUrl.trim(),
       supabaseAnonKey: draft.supabaseAnonKey.trim(),
     });
@@ -525,7 +525,7 @@ export function SettingsModal({
                 onChange={(e) =>
                   setDraft({ ...draft, geminiModel: e.target.value })
                 }
-                placeholder="gemini-2.5-flash-lite"
+                placeholder="gemini-flash-lite-latest"
                 className="mt-1 w-full rounded-xl border border-zinc-800 bg-obsidian-900 px-3 py-2 text-xs text-zinc-100 placeholder-zinc-600 focus:border-zinc-600 focus:outline-none"
               />
             </label>

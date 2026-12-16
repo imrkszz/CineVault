@@ -4,8 +4,16 @@ import { getEffectiveConfig } from './preferences';
 let cachedClient: SupabaseClient | null = null;
 let cachedKey = '';
 
+export function normalizeSupabaseUrl(raw: string): string {
+  return raw
+    .trim()
+    .replace(/\/rest\/v1\/?$/i, '')
+    .replace(/\/+$/, '');
+}
+
 export function getSupabaseClient(): SupabaseClient | null {
-  const { supabaseUrl, supabaseAnonKey } = getEffectiveConfig();
+  const { supabaseUrl: rawUrl, supabaseAnonKey } = getEffectiveConfig();
+  const supabaseUrl = normalizeSupabaseUrl(rawUrl);
   if (!supabaseUrl || !supabaseAnonKey) {
     cachedClient = null;
     cachedKey = '';

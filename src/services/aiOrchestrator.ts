@@ -270,10 +270,12 @@ export class AiOrchestrator {
     expectJson: boolean
   ): Promise<string> {
     const url = 'https://api.groq.com/openai/v1/chat/completions';
+    const isReasoningModel = /gpt-oss|qwen3/i.test(cfg.groqModel);
     const body = {
       model: cfg.groqModel,
       temperature: 0.35,
       max_tokens: 700,
+      ...(isReasoningModel ? { reasoning_effort: 'low' } : {}),
       ...(expectJson ? { response_format: { type: 'json_object' } } : {}),
       messages: [
         { role: 'system', content: systemInstruction },

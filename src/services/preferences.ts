@@ -19,9 +19,9 @@ export function getDefaultPreferences(): DevicePreferences {
     scrollMode: 'manual',
     tmdbApiKey: '',
     geminiApiKey: '',
-    geminiModel: envValue('VITE_GEMINI_MODEL', 'gemini-2.5-flash-lite'),
+    geminiModel: envValue('VITE_GEMINI_MODEL', 'gemini-flash-lite-latest'),
     groqApiKey: '',
-    groqModel: envValue('VITE_GROQ_MODEL', 'llama-3.1-8b-instant'),
+    groqModel: envValue('VITE_GROQ_MODEL', 'openai/gpt-oss-20b'),
     supabaseUrl: '',
     supabaseAnonKey: '',
   };
@@ -69,9 +69,9 @@ export function resetApiOverrides(): DevicePreferences {
   return saveDevicePreferences({
     tmdbApiKey: '',
     geminiApiKey: '',
-    geminiModel: envValue('VITE_GEMINI_MODEL', 'gemini-2.5-flash-lite'),
+    geminiModel: envValue('VITE_GEMINI_MODEL', 'gemini-flash-lite-latest'),
     groqApiKey: '',
-    groqModel: envValue('VITE_GROQ_MODEL', 'llama-3.1-8b-instant'),
+    groqModel: envValue('VITE_GROQ_MODEL', 'openai/gpt-oss-20b'),
     supabaseUrl: '',
     supabaseAnonKey: '',
   });
@@ -99,10 +99,10 @@ export function getEffectiveConfig() {
     geminiApiKey: prefs.geminiApiKey.trim() || envValue('VITE_GEMINI_API_KEY'),
     geminiModel:
       prefs.geminiModel.trim() ||
-      envValue('VITE_GEMINI_MODEL', 'gemini-2.5-flash-lite'),
+      envValue('VITE_GEMINI_MODEL', 'gemini-flash-lite-latest'),
     groqApiKey: prefs.groqApiKey.trim() || envValue('VITE_GROQ_API_KEY'),
     groqModel:
-      prefs.groqModel.trim() || envValue('VITE_GROQ_MODEL', 'llama-3.1-8b-instant'),
+      prefs.groqModel.trim() || envValue('VITE_GROQ_MODEL', 'openai/gpt-oss-20b'),
     supabaseUrl: prefs.supabaseUrl.trim() || envValue('VITE_SUPABASE_URL'),
     supabaseAnonKey:
       prefs.supabaseAnonKey.trim() || envValue('VITE_SUPABASE_ANON_KEY'),
